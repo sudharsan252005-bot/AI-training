@@ -1,0 +1,24 @@
+1. This is the classic Merge K Sorted Linked Lists problem.
+import heapq
+
+class Solution:
+    def mergeKLists(self, lists):
+        h = []
+
+        for i in range(len(lists)):
+            if lists[i]:
+                heapq.heappush(h, (lists[i].val, i, lists[i]))
+
+        dummy = ListNode(0)
+        curr = dummy
+
+        while h:
+            val, i, node = heapq.heappop(h)
+
+            curr.next = node
+            curr = curr.next
+
+            if node.next:
+                heapq.heappush(h, (node.next.val, i, node.next))
+
+        return dummy.next
